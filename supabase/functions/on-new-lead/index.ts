@@ -9,7 +9,8 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const RESEND_KEY = Deno.env.get("RESEND_API_KEY");
+// Also accepts API-RESEND-KEY (the name the secret was first saved under on the ezer-co project).
+const RESEND_KEY = Deno.env.get("RESEND_API_KEY") ?? Deno.env.get("API-RESEND-KEY");
 const FROM = Deno.env.get("EMAIL_FROM") ?? "EZER Co <hello@ezerco.au>";
 const OWNER = Deno.env.get("OWNER_EMAIL") ?? "hello@ezerco.au";
 const GUIDE_URL = "https://ezerco.au/ezer-ai-guide.html";
