@@ -1,0 +1,32 @@
+# Keeps the free-tier ezer-co Supabase project awake.
+# Free projects pause after about a week with no activity; this runs a tiny
+# read twice a week. RLS returns no rows to the public key, but the query
+# still reaches the database, which counts as activity.
+# If the ping fails (e.g. the project is already paused), the run fails and
+# GitHub emails the repo owner.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: "17 23 * * 0,3"   # Mon & Thu ~9:47am Adelaide (UTC Sun & Wed 23:17)
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping ezer-co database
+        env:
+          # Publishable key: already public in the site's forms, safe under RLS.
+          SUPABASE_URL: https://itlhvbugfkdkesivxakz.supabase.co
+          SUPABASE_KEY: sb_publishable_Rhz612mwcQ7VDCP7N-OOHg_DmF-jNEb
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" \
+            "$SUPABASE_URL/rest/v1/leads?select=id&limit=1" \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_KEY")
+          echo "HTTP $code"
+          if [ "$code" != "200" ]; then
+            echo "::error::Supabase ping failed (HTTP $code). Project may be paused: restore it at https://supabase.com/dashboard/project/itlhvbugfkdkesivxakz"
+            exit 1
+          fi
