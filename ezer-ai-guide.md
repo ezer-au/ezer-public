@@ -53,7 +53,7 @@ So you treat it the way you'd treat that volunteer: happy to hand over a first d
 
 ## Where AI genuinely helps
 
-The honest pattern from churches already using these tools: AI is most useful for the work that drains your people without needing their heart. Some real examples, smallest first:
+AI is most useful for the work that drains your people without needing their heart. Some examples, smallest first:
 
 **Admin.** Paste in a rambling email thread and ask for a summary and action list. Ask it to turn your scribbled notes into tidy meeting minutes. Have it draft a roster reminder, a volunteer role description, or a letter you've been putting off for a fortnight.
 
@@ -71,9 +71,9 @@ One caution as you start: the point of the time saved is people. If AI frees up 
 
 **Anyone's personal information.** This is the bright line. More on the legal side below, but the pastoral logic is enough: people share things with a church they'd share nowhere else. That trust must never end up on a tech company's servers because it was pasted into a free chatbot. De-identify or don't use it — "a member in their seventies recovering from surgery" instead of a name.
 
-**Pastoral care and crisis.** An AI can produce comforting words. It cannot sit with someone, notice what isn't being said, pray with them, or carry their story with them for years. Ministry runs on presence — the Word became flesh and dwelt among us; he did not send a message. Anything that substitutes for presence costs more than it saves.
+**Pastoral care and crisis.** An AI can produce comforting words. It cannot sit with someone, notice what isn't being said, pray with them, or carry their story with them for years. Ministry runs on presence: "the Word became flesh, and dwelt among us" (John 1:14, ASV). He did not send a message. Anything that substitutes for presence costs more than it saves.
 
-**Theological authority.** AI has no faith, no discernment of spirits, and no accountability to your church. It will also, without blushing, invent a Bible verse or misattribute a quote — Bible college lecturers are already catching AI-fabricated references that sound entirely plausible. Use it to gather and tidy; never to settle what is true, and never unchecked.
+**Theological authority.** AI has no faith, no discernment of spirits, and no accountability to your church. It will also, without blushing, invent a Bible verse or misattribute a quote, and the result can sound entirely plausible. Use it to gather and tidy; never to settle what is true, and never unchecked.
 
 **Anything you can't check.** If nobody in the room can tell whether the AI's output is right — legal questions, safe-ministry obligations, building compliance — that's not a job for AI. "Too hard for a chatbot" is a perfectly good answer; ask a qualified human.
 
@@ -85,15 +85,15 @@ And underneath all four: the biggest risk isn't a bad paragraph, it's a breach o
 
 Two things are worth knowing. (This is general information, not legal advice.)
 
-**Church data is "sensitive information."** Under the Privacy Act, information revealing someone's religious beliefs or affiliation is classed as sensitive — the same category as health information. Which means a church's membership roll and prayer lists are sensitive information *by definition*, deserving the highest care. The privacy regulator's own guidance says organisations should not put personal information — especially sensitive information — into publicly available AI tools.
+**Church data is "sensitive information."** Under the Privacy Act, information about someone's religious beliefs is classed as sensitive, the same category as health information ([OAIC, 2024](https://www.oaic.gov.au/privacy/guidance-and-advice/privacy-for-not-for-profits-including-charities)). So treat your membership roll and prayer lists as sensitive information, deserving the highest care. The privacy regulator recommends that organisations keep personal information, and sensitive information above all, out of publicly available AI tools ([OAIC, 2025a](https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products)).
 
-**The "we're too small" era is ending.** Many churches have historically fallen under the Privacy Act's small-organisation exemption (turnover under $3 million). That exemption is being wound back as part of privacy reforms now in motion — timing still settling, but the direction is clear. The good news: everything in the ground rules above is free to do, and doing it now means the law will never catch you out.
+**"We're too small" is a shaky place to stand.** Not-for-profits with annual turnover of $3 million or less are generally exempt from the Privacy Act, unless they provide a health service or another exception applies ([OAIC, 2024](https://www.oaic.gov.au/privacy/guidance-and-advice/privacy-for-not-for-profits-including-charities)). The draft reforms released in August 2026 leave that exemption in place ([Colin Biggers & Paisley, 2026](https://www.cbp.com.au/insights/publications/round-2%21-the-australian-government-has-released-the-exposure-draft-of-the-privacy-amendment)), and they aren't law yet. But since June 2025 people have been able to sue over serious invasions of privacy, and that can reach organisations the Privacy Act doesn't cover ([OAIC, 2025b](https://www.oaic.gov.au/privacy/your-privacy-rights/more-privacy-rights/statutory-tort-for-serious-invasions-of-privacy)). The good news: everything in the ground rules above is free to do, and it's what your people would expect of you anyway.
 
 ---
 
 ## Shepherding people who already use AI
 
-One more thing your AI policy won't cover: your congregation is ahead of you. Recent American research found roughly one in three adults — two in five among younger generations — say they'd trust spiritual advice from an AI as much as from a pastor, and many Christians already use AI for prayer and Bible study, while very few pastors feel equipped to teach on it. Banning or ignoring it won't reach the person quietly asking a chatbot their hardest questions at midnight. Name it from the front, talk about it in small groups, and make sure your people know the questions AI answers fluently are the ones your church exists to walk through personally.
+One more thing your AI policy won't cover: your congregation is ahead of you. In US research, 30% of adults said spiritual advice from AI is as trustworthy as advice from a pastor, rising to 39% of Gen Z and 44% of Millennials ([Barna Group, 2026](https://www.barna.com/research/christians-trust-ai-flourishing-spiritual-authority/)). About four in ten practising Christians said AI had helped them with prayer, Bible study or spiritual growth, yet only 12% of pastors felt comfortable teaching on it ([Gloo, 2026](https://gloo.com/press/releases/ai-is-becoming-a-spiritual-authority-in-americans%E2%80%99-lives-new-research-reveals)). We couldn't find an Australian equivalent, so read those as a signal, not a measure. Banning or ignoring it won't reach the person quietly asking a chatbot their hardest questions at midnight. Name it from the front, talk about it in small groups, and make sure your people know the questions AI answers fluently are the ones your church exists to walk through personally.
 
 ---
 
@@ -103,7 +103,7 @@ Tool names date quickly — treat these as examples of categories, not endorseme
 
 **General assistants** — the "confident volunteer" itself: ChatGPT, Claude, Microsoft Copilot, Google Gemini. All have capable free tiers; one is plenty.
 
-**Writing and design helpers** — AI built into tools you may already have: Canva (an Australian company with a generous free plan for nonprofits), and the AI features appearing inside Word and Google Docs.
+**Writing and design helpers** — AI built into tools you may already have: Canva (an Australian company with a program for eligible nonprofits, so check whether your church qualifies), and the AI features appearing inside Word and Google Docs.
 
 **Meeting notes and transcription** — genuinely useful for minutes, but a double caution: always get the room's consent before recording, and never use them for pastoral conversations.
 
@@ -117,7 +117,16 @@ Every hour and dollar in a church is entrusted, not owned. AI is worth consideri
 
 So take the free options, keep the ground rules, stay unhurried. And if you decide AI isn't for your church — you've lost nothing that matters.
 
+## References
+
+- Barna Group. (2026, May 19). *AI is becoming a spiritual authority, even among practicing Christians*. [www.barna.com](https://www.barna.com/research/christians-trust-ai-flourishing-spiritual-authority/)
+- Colin Biggers & Paisley. (2026, September). *Round 2! The Australian Government has released the exposure draft of the Privacy Amendment (Personal Data Protection) Bill 2026*. [www.cbp.com.au](https://www.cbp.com.au/insights/publications/round-2%21-the-australian-government-has-released-the-exposure-draft-of-the-privacy-amendment)
+- Gloo. (2026, February 19). *AI is becoming a spiritual authority in Americans' lives, new research reveals*. [gloo.com](https://gloo.com/press/releases/ai-is-becoming-a-spiritual-authority-in-americans%E2%80%99-lives-new-research-reveals)
+- Office of the Australian Information Commissioner. (2024, October 22). *Privacy for not-for-profits, including charities*. [www.oaic.gov.au](https://www.oaic.gov.au/privacy/guidance-and-advice/privacy-for-not-for-profits-including-charities)
+- Office of the Australian Information Commissioner. (2025a, January 17). *Guidance on privacy and the use of commercially available AI products*. [www.oaic.gov.au](https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products)
+- Office of the Australian Information Commissioner. (2025b, July 4). *Statutory tort for serious invasions of privacy*. [www.oaic.gov.au](https://www.oaic.gov.au/privacy/your-privacy-rights/more-privacy-rights/statutory-tort-for-serious-invasions-of-privacy)
+
 ---
 
 *EZER · Helping churches steward what God has given.*
-*Questions? hello@ezerco.au · Last reviewed July 2026*
+*Questions? hello@ezerco.au · Last reviewed December 2026*
