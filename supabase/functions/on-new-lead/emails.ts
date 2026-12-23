@@ -56,7 +56,8 @@ export function replyEmail(lead: any) {
     ${areas}
     <p>As promised, here's a free resource: <a href="${GUIDE_URL}" style="color:#B5674A"><strong>Using AI Well in Your Church</strong></a>, a plain-English guide with simple ground rules your team can use straight away.</p>
     <p>If you'd like a hand with anything, just reply to this email. No pressure and no sales pitch.</p>
-    <p>Grace and peace,<br>Ryan<br>EZER Co</p>`);
+    <p>Go Well!</p>
+    <p>Ryan Scholar<br>Founder, EZER Co<br><a href="mailto:hello@ezerco.au" style="color:#B5674A">hello@ezerco.au</a> | <a href="https://ezerco.au" style="color:#B5674A">ezerco.au</a></p>`);
   return { subject, html };
 }
 
