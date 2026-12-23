@@ -127,6 +127,17 @@ function moduleObservation(moduleId: string, answers: Answers, isDeep: boolean):
 }
 
 function moduleNextStep(moduleId: string, answers: Answers, isDeep: boolean): Step {
+  // Areas not chosen for a deep look: one quick question, so use its answer when it shows trouble (3 or 4).
+  const quickSteps: Record<string, Step & { q: string }> = {
+    comms: { q: "comms_reach", t: "Test one message", d: "After this Sunday, ask five people what they heard was coming up. Their answers will show you what's landing and what isn't." },
+    admin: { q: "admin_systems", t: "Get one thing out of someone's head", d: "Pick the roster or record that would hurt most to lose. Write it down somewhere two people can find it." },
+    tech: { q: "tech_confidence", t: "Write the \"who do we call\" list", d: "List your website, mailing list and AV desk. Put a name and a backup beside each one. The blanks are where to start." },
+    compliance: { q: "compliance_confidence", t: "Write down what you're unsure about", d: "List the questions you can't answer, like who holds current checks or when your next report is due. Take the list to your board or treasurer." },
+    pastoral: { q: "pastoral_confidence", t: "Share three names", d: "Ask two people you trust who they haven't seen lately. Choose three names together and decide who will call each one." },
+  };
+  const quick = quickSteps[moduleId];
+  if (!isDeep && quick && answers[quick.q] >= 3) return { t: quick.t, d: quick.d };
+
   const friction = frictionVal(answers, moduleId);
   const feel = feelVal(answers, moduleId);
 

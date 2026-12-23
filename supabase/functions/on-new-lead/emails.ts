@@ -24,16 +24,18 @@ function wrap(inner: string) {
 }
 
 function resultsBlock(results: Area[]) {
+  // Keep it short: next steps only for high-friction areas, or the heaviest one if none are high.
+  const showStep = (r: Area, i: number) => r.high || (!results.some((x) => x.high) && i === 0);
   const high = results.filter((r) => r.high).map((r) => `<strong>${esc(r.name)}</strong>`);
   const list = high.length > 1 ? `${high.slice(0, -1).join(", ")} and ${high[high.length - 1]}` : high[0];
   const lead = high.length
     ? `From your answers, the most friction right now looks to be in ${list}.`
     : "From your answers, no area came out as high friction overall.";
-  return `<p>${lead} Here's what we saw in each area, heaviest first, with one thing you could do this week.</p>
-    ${results.map((r) => `<div style="border-top:1px solid #E8E0D3;padding:14px 0 4px">
+  return `<p>${lead} Here's what we saw in each area, heaviest first, with one thing to do this week where it matters most.</p>
+    ${results.map((r, i) => `<div style="border-top:1px solid #E8E0D3;padding:14px 0 4px">
       <p style="margin:0 0 6px;font-size:17px"><strong>${esc(r.name)}</strong>${r.high ? ` <span style="font-family:Arial,sans-serif;font-size:12px;color:#B5674A">· High friction</span>` : ""}</p>
       <p style="margin:0 0 10px">${esc(r.observation)}</p>
-      <p style="margin:0 0 10px;background:#F2EDE4;border-left:3px solid #B5674A;padding:10px 12px"><strong>One thing this week: ${esc(r.step.t)}.</strong><br>${esc(r.step.d)}</p>
+      ${showStep(r, i) ? `<p style="margin:0 0 10px;background:#F2EDE4;border-left:3px solid #B5674A;padding:10px 12px"><strong>One thing this week: ${esc(r.step.t)}.</strong><br>${esc(r.step.d)}</p>` : ""}
     </div>`).join("")}
     <p>That's not a verdict, just a starting point for a conversation.</p>`;
 }

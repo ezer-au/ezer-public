@@ -50,4 +50,9 @@ assert.equal(hi("<b>x</b>"), "Hi &lt;b&gt;x&lt;/b&gt; team,");
 assert.ok(!replyEmail({ source: "operations-survey", answers: {} }).html.includes("One thing this week"));
 const calm = replyEmail({ source: "diagnosis-free", triage: [], answers: { responses: { comms_reach: 1, admin_systems: 2 } } }).html;
 assert.ok(calm.includes("no area came out") && !calm.includes("High friction"));
+const notes = (h) => h.split("One thing this week").length - 1;
+assert.equal(notes(calm), 1); // nothing high: only the heaviest area gets a next step
+const mixed = replyEmail({ source: "diagnosis-free", triage: [], answers: { responses: { comms_reach: 4, admin_systems: 1, tech_confidence: 3 } } }).html;
+assert.equal(notes(mixed), 2);
+assert.ok(mixed.includes("Test one message") && mixed.includes("who do we call"));
 console.log(`OK: email matches the results page in ${n} cases`);
