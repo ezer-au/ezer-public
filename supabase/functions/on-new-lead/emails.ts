@@ -23,6 +23,14 @@ function wrap(inner: string) {
   </div></div>`;
 }
 
+// Ryan's EZER email signature, matching the one saved in his Gmail. Tables, because email apps need them.
+const SIGNATURE = `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;max-width:400px;border-collapse:collapse;margin-top:18px">
+      <tr><td style="width:12%;height:3px;line-height:3px;font-size:0;background:#B5674A">&nbsp;</td><td colspan="2" style="height:3px;line-height:3px;font-size:0;background:#E3DACB">&nbsp;</td></tr>
+      <tr><td colspan="2" style="padding:14px 0 12px;vertical-align:top;font-family:Georgia,serif;font-size:21px;line-height:1.3;color:#2A2420">Ryan Scholar<br><span style="font-family:Arial,sans-serif;font-size:12px;letter-spacing:2px;color:#B5674A">HELPER</span></td>
+        <td align="right" style="padding:14px 0 12px;vertical-align:top;font-family:Georgia,serif;font-size:23px;line-height:1.2;letter-spacing:3px;color:#2A2420">EZER<br><span lang="he" dir="rtl" style="font-size:16px;letter-spacing:0;color:#B5674A">עֵזֶר</span></td></tr>
+      <tr><td colspan="3" style="border-top:1px solid #E3DACB;padding-top:12px;font-family:Arial,sans-serif;font-size:13px;line-height:1.7;color:#5C4E47"><a href="tel:+61478419633" style="color:#5C4E47;text-decoration:none;white-space:nowrap">0478 419 633</a> &nbsp;·&nbsp; <a href="mailto:hello@ezerco.au" style="color:#B5674A;text-decoration:none">hello@ezerco.au</a> &nbsp;·&nbsp; <a href="https://ezerco.au" style="color:#5C4E47;text-decoration:none">ezerco.au</a><br><span style="font-family:Georgia,serif;font-style:italic;font-size:14px">Helping churches steward what God has given.</span></td></tr>
+    </table>`;
+
 function resultsBlock(results: Area[]) {
   // Keep it short: next steps only for high-friction areas, or the heaviest one if none are high.
   const showStep = (r: Area, i: number) => r.high || (!results.some((x) => x.high) && i === 0);
@@ -57,7 +65,7 @@ export function replyEmail(lead: any) {
     <p>As promised, here's a free resource: <a href="${GUIDE_URL}" style="color:#B5674A"><strong>Using AI Well in Your Church</strong></a>, a plain-English guide with simple ground rules your team can use straight away.</p>
     <p>If you'd like a hand with anything, just reply to this email. No pressure and no sales pitch.</p>
     <p>Go Well!</p>
-    <p>Ryan Scholar<br>Founder, EZER Co<br><a href="mailto:hello@ezerco.au" style="color:#B5674A">hello@ezerco.au</a> | <a href="https://ezerco.au" style="color:#B5674A">ezerco.au</a></p>`);
+    ${SIGNATURE}`);
   return { subject, html };
 }
 
