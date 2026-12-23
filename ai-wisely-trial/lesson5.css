@@ -1,0 +1,15 @@
+/* Lesson 5: Spot the slip */
+.w5 .ask{margin:0 0 14px;font-size:17px}
+.w5e{max-width:760px}.w5e h3{font-size:26px;margin:26px 0 10px}
+.given p{margin:0 0 10px}.given p:last-child{margin:0}
+.lns{display:grid;gap:8px}
+.ln{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px 14px;overflow-wrap:anywhere}
+button.ln:hover{border-color:var(--acc)}
+.ln[aria-pressed=true]{border-color:var(--acc);text-decoration:underline wavy var(--acc) 1.5px;text-underline-offset:4px}
+.ln .why{display:block;margin-top:6px;font-size:15px}
+.ln.found{background:var(--gBg);border-color:var(--g)}.ln.found .why b{color:var(--g)}
+.ln.missed{background:var(--rBg);border-color:var(--r)}.ln.missed .why b{color:var(--r)}
+.ln.extra{background:var(--aBg);border-color:var(--a)}.ln.extra .why b{color:var(--a)}
+.fixes{margin:0;display:grid;gap:10px}
+.fixes div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.fixes dt{color:var(--soft);font-size:14px}.fixes dd{margin:2px 0 0;font-weight:700}

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI, Wisely: learning AI well in your church</title>
+<meta name="robots" content="noindex, nofollow">
+<!-- Unlisted trial copy. Leave it out of the menu, sitemap.xml and robots.txt until launch. Keep in step with the Claude artifact. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Karla:wght@400;500;700&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
+<link href="lesson4.css" rel="stylesheet">
+<link href="lesson5.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e8,#1d1915);--card:light-dark(#fffdf8,#28221d);--ink:light-dark(#2b2520,#efe7dc);--soft:light-dark(#6d635a,#b3a89c);--line:light-dark(#e4dacb,#3d352d);--acc:#b5643c;--accInk:light-dark(#9a4f2b,#e3956b);--g:light-dark(#4f6b45,#9bbb8d);--gBg:light-dark(#e6eedf,#25301f);--a:light-dark(#8a6a1f,#d9b862);--aBg:light-dark(#f5ecd3,#33291a);--r:light-dark(#a3372c,#ec8a7f);--rBg:light-dark(#f6e0dc,#3a201c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cormorant,Georgia,serif;line-height:1.05;margin:0 0 .4em;font-weight:600}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.trial{background:var(--card);border-bottom:1px solid var(--line);font-size:15px}
+.trial p{margin:0;padding:10px 0}.trial a{color:var(--accInk);font-weight:700;overflow-wrap:anywhere}
+</style>
+<div class="trial"><div class="wrap"><p><b>Trial version.</b> Tell us what you think: <a href="mailto:hello@ezerco.au?subject=AI%2C%20Wisely%20trial%20feedback">hello@ezerco.au</a></p></div></div>
+
+<style>
+header{background:var(--acc);color:#fff8f0;position:relative;overflow:hidden}
+header .wrap{padding-top:28px;padding-bottom:30px;position:relative}
+.ghost{position:absolute;right:-10px;top:-30px;font:500 190px/1 'Frank Ruhl Libre',serif;opacity:.14;pointer-events:none;direction:rtl}
+.mark{font:600 20px Cormorant,serif;letter-spacing:.04em;opacity:.9}
+header h1{font-size:clamp(34px,6vw,52px);margin:10px 0 6px}
+header p{margin:0;max-width:34em;font-size:17px;opacity:.95}
+</style>
+<header>
+  <div class="ghost" aria-hidden="true">עֵזֶר</div>
+  <div class="wrap">
+    <div class="mark">EZER · AI, Wisely</div>
+    <h1>Learning AI well, together</h1>
+    <p>What AI is, what it isn't, and how to use it wisely in church life. Five short lessons, at your own pace.</p>
+  </div>
+</header>
+
+<style>
+nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav button{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 14px;text-align:left;line-height:1.2}
+nav button small{display:block;color:var(--soft);font-size:13px}
+nav button[aria-current=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+nav button[aria-current=true] small{color:#ffe9dc}
+nav button:disabled{opacity:.55;cursor:default}
+nav .done::after{content:" ✓";color:var(--g)}
+</style>
+<nav aria-label="Lessons"><div class="wrap" id="nav"></div></nav>
+
+<style>
+main{padding:28px 0 40px}
+.lesson-head h2{font-size:clamp(30px,5vw,44px)}
+.lesson-head p{color:var(--soft);margin:0 0 18px;max-width:40em}
+.sample{font-size:13px;color:var(--soft)}
+.prog{display:flex;gap:4px;margin:0 0 18px}
+.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.prog i.on{background:var(--acc)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+.copy h3{font-size:30px}
+.copy ul{padding-left:1.2em}
+.copy li{margin:.3em 0}
+.tip{background:var(--card);border-left:4px solid var(--acc);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0}
+.nextrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{border:0;background:var(--acc);color:#fff;padding:10px 20px;font-weight:700}
+.btn.ghostbtn{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
+.paths button{background:var(--card);border:2px solid var(--line);color:var(--ink);padding:16px;text-align:left}
+.paths button b{display:block;font:600 24px Cormorant,serif}
+.paths button[aria-pressed=true]{border-color:var(--acc)}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--acc)}
+</style>
+
+<style>
+.mock{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.08);overflow:hidden;font-size:14px}
+.mock .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--soft);font-size:13px}
+.mock .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.mock .bar span{margin-left:8px;background:var(--bg);padding:2px 10px;border-radius:20px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mock .body{padding:18px;min-height:250px}
+.m-title{font:600 22px Cormorant,serif;margin-bottom:10px}
+.m-field{border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin:8px 0;color:var(--soft);background:var(--bg)}
+.m-btn{display:inline-block;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 14px;margin-top:8px;font-weight:700}
+.m-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.m-tog{width:40px;height:22px;border-radius:11px;background:var(--line);position:relative;flex:none}
+.m-tog::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.m-tog.on{background:var(--g)}.m-tog.on::after{left:21px}
+.hl{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+.m-side{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px}
+.m-side ul{list-style:none;margin:0;padding:0;color:var(--soft)}
+.m-side li{padding:5px 8px;border-radius:6px}
+.m-side li.on{background:var(--bg);color:var(--ink);font-weight:700}
+.m-chat{background:var(--bg);border-radius:10px;padding:10px 12px;margin:8px 0}
+.m-chat.me{margin-left:20%;background:light-dark(#f0e2d6,#3a2c22)}
+.m-note{font-size:12px;color:var(--soft);margin-top:10px}
+</style>
+
+<main><div class="wrap" id="app"></div></main>
+
+<style>
+.game{max-width:760px}
+.score{display:flex;gap:14px;flex-wrap:wrap;color:var(--soft);font-size:14px;margin-bottom:12px}
+.score b{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 24px;box-shadow:0 10px 30px rgb(0 0 0/.08);min-height:170px}
+.card .n{color:var(--soft);font-size:13px}
+.card p{font:600 clamp(22px,3.6vw,30px)/1.2 Cormorant,serif;margin:8px 0 0}
+.piles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:520px){.piles{grid-template-columns:minmax(0,1fr)}}
+.pile{border:2px solid transparent;padding:12px 10px;font-weight:700;line-height:1.2}
+.pile small{display:block;font-weight:400;font-size:13px;margin-top:3px}
+.pile.g{background:var(--gBg);color:var(--g)}.pile.a{background:var(--aBg);color:var(--a)}.pile.r{background:var(--rBg);color:var(--r)}
+.pile:disabled{opacity:.45;cursor:default}
+.pile.pick{border-color:currentColor;opacity:1}
+.fb{margin-top:14px;border-radius:12px;padding:14px 16px;background:var(--card);border:1px solid var(--line)}
+.fb h4{margin:0 0 4px;font-size:17px}
+.fb .ok{color:var(--g)}.fb .no{color:var(--r)}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.tally div{border-radius:12px;padding:12px;text-align:center}
+.tally b{display:block;font:600 34px Cormorant,serif}
+.steps3{counter-reset:s;list-style:none;padding:0}
+.steps3 li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.steps3 li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700}
+.src{font-size:13px;color:var(--soft);margin:.5em 0 0}
+.pile.t{background:var(--gBg);color:var(--g)}.pile.f{background:var(--rBg);color:var(--r)}
+.piles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+@media(max-width:760px){.mk{grid-template-columns:minmax(0,1fr)}}
+.mk h3{font-size:26px;margin:0 0 8px}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pane h4{margin:16px 0 4px;font-size:15px}
+.pane p{margin:0 0 8px}
+.reply{background:var(--bg);border-radius:10px;padding:12px 14px;overflow-wrap:anywhere}
+.tick{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0}
+.tick i{flex:none;width:24px;height:24px;margin-top:2px;border:2px solid var(--acc);border-radius:6px;display:grid;place-items:center;font:700 15px/1 Karla,sans-serif;color:#fff}
+.tick[aria-checked=true] i{background:var(--acc)}
+.tick b{display:block;color:var(--accInk)}
+.tick .off{color:var(--soft)}
+.miss{margin:0;padding-left:1.2em}.miss li{margin:.3em 0}.red{color:var(--r)}
+@media(max-width:760px){.tick .off{display:none}}
+details{margin-top:14px}summary{cursor:pointer;padding:10px 0;color:var(--accInk);font-weight:700}
+.reply table{overflow-wrap:normal;border-collapse:collapse;width:100%;font-size:14px}
+.reply th,.reply td{min-width:min-content;text-align:left;vertical-align:top;padding:5px 6px 5px 0;border-bottom:1px solid var(--line)}
+.tmpl{white-space:pre-wrap;user-select:all;margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.soon{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:28px;color:var(--soft)}
+</style>
+
+<style>
+footer{border-top:1px solid var(--line);padding:20px 0 30px;color:var(--soft);font-size:14px}
+footer p{margin:.3em 0}
+</style>
+<footer><div class="wrap">
+  <p>AI, Wisely is a module of EZER, helping churches steward what God has given, so pastors can focus on people, not problems.</p>
+  <p>Draft for review. Facts about each platform were checked in December 2026 and are re-checked at every review.</p>
+  <p><b>Everything here is built with AI, directed and owned by Ryan.</b></p>
+</div></footer>
+
+<script src="lesson4.js"></script>
+<script src="lesson5.js"></script>
+<script>
+{
+const LESSONS=[
+ {t:"True or false?",s:"Lesson 1"},
+ {t:"Safe or not safe?",s:"Lesson 2"},
+ {t:"Prompt makeovers",s:"Lesson 3"},
+ {t:"Where does my data go?",s:"Lesson 4"},
+ {t:"Spot the slip",s:"Lesson 5"}
+];
+
+/* Lesson 1: fears and myths. a = the true answer */
+const TF=[
+ {c:"AI is going to replace our pastors.",a:"f",w:"AI can draft, sort and summarise. It can't pray with someone, sit with a grieving family or know your people by name. Used well, it takes admin off a pastor's plate so there's more time for people."},
+ {c:"Everything I type into AI is used to train it.",a:"f",w:"It depends on the account. Church (work) accounts from Claude and Google don't train on what you type. Personal accounts depend on a setting you can switch off. Lesson 4 shows exactly where.",src:"Anthropic Privacy Center; Google Workspace Generative AI Privacy Hub. Checked Dec 2026."},
+ {c:"AI can make things up that sound completely true.",a:"t",w:"It's called a hallucination: a confident answer that's simply wrong. Treat AI like a keen new volunteer. Helpful, fast, and worth double-checking on facts, names and numbers."},
+ {c:"AI can quote the Bible wrong.",a:"t",w:"It can blend translations, get a reference slightly off or put words in a verse that aren't there. Always check a quote against your own Bible before it goes on a slide."},
+ {c:"AI can do the prayer and study a sermon needs.",a:"f",w:"It can help with research, outlines and illustrations. Listening to God, wrestling with the text and knowing what your church needs to hear stays with the preacher."},
+ {c:"You need to be good with technology to use AI well.",a:"f",w:"If you can brief a helpful volunteer, you can use AI. You type what you need in plain words. Lesson 3 shows how small changes get much better results."},
+ {c:"Some AI apps store what you type overseas.",a:"t",w:"Claude stores data in the US. DeepSeek stores data in China. Where your words go is worth knowing before you choose a tool.",src:"Anthropic Privacy Center; DeepSeek Privacy Policy (Feb 2026). Checked Dec 2026."},
+ {c:"AI always knows the latest news.",a:"f",w:"Many AI tools only know what they learned up to a certain date unless they search the web. Check dates on anything time-sensitive, like event details or current policies."},
+ {c:"Telling people we used AI is a good idea.",a:"t",w:"Honesty builds trust. A short line such as \"drafted with AI, checked by our team\" is enough. It's the same reason this course has one at the bottom."},
+ {c:"Our church is too small to need AI.",a:"f",w:"Small teams often gain the most. When a few people carry all the admin, an hour saved each week goes straight back to ministry."}
+];
+
+/* Lesson 2 deck */
+const DECK=[
+ {c:"Write a welcome email template for [NEW PERSON]",p:"g",w:"A template with a placeholder holds nobody's details."},
+ {c:"Our service times and street address, copied from our website",p:"g",w:"It's already public, so there's nothing to protect."},
+ {c:"\"Attendance averaged 140 in February\", with no names",p:"g",w:"A total with no names can't identify anyone."},
+ {c:"Brainstorm sermon series titles on the Psalms",p:"g",w:"Ideas and creative work carry no personal information."},
+ {c:"The Easter volunteer roster, with everyone's names",p:"a",w:"Real names in a list.",f:"Build it with [VOLUNTEER 1], [VOLUNTEER 2]… then type the names in yourself after."},
+ {c:"A newsletter with Riverbend's name and logo",p:"a",w:"Your church's name and branding identify you.",f:"Write it with [CHURCH NAME], then add your branding in your own design tool."},
+ {c:"A staff meeting agenda showing who leads each item",p:"a",w:"Names attached to roles.",f:"Use [STAFF NAME] in the draft and fill in names after."},
+ {c:"A job ad for a youth pastor at Riverbend",p:"a",w:"Church-specific details.",f:"Write a generic version first; add your church's details by hand."},
+ {c:"A prayer request about a member's cancer diagnosis, with their name",p:"r",w:"Health information about a named person. This stays out of AI completely."},
+ {c:"A giving statement for one family",p:"r",w:"Money tied to identifiable people. Keep it in your finance system."},
+ {c:"Notes from a pastoral counselling conversation",p:"r",w:"Shared in confidence. Pastoral care stays human and private."},
+ {c:"A photo from the kids' program",p:"r",w:"Children can be identified from photos. Never upload them."}
+];
+/* Lesson 3: five parts of a good prompt, and four makeovers.
+   out(h) writes the example reply for whichever parts are ticked: h.who, h.ctx, h.task, h.fmt, h.ph */
+const PARTS=[["who","Who you are"],["ctx","The background"],["task","The job"],["fmt","The shape you want"],["ph","Placeholders"]];
+const say=(...a)=>a.filter(Boolean).join(" ");
+const MK=[
+ {t:"The roster reminder",weak:()=>"Write a reminder about the roster.",
+  why:"It's polite, but nobody knows when they're on or what to do next. The AI had to guess, so it stayed vague.",
+  who:"I coordinate volunteers at a church of about 140 people.",
+  ctx:"Our welcome team is on this Sunday. They need to arrive at 9:15 for a 9:45 start, and people often forget.",
+  task:()=>"Write a text message reminding them they're on, and ask them to reply yes or no by Friday.",
+  fmt:"Keep it under 40 words. Warm and casual, no emojis.",
+  ph:"Use [NAME] for the person. I'll add the names myself.",
+  out:h=>h.fmt
+   ?say(h.ph?"Hi [NAME],":"Hi there,",
+     h.ctx?"you're on the welcome team this Sunday. Could you be there by 9:15 for our 9:45 start?":h.task?"just a reminder that you're on the roster.":"just a quick reminder to check the roster.",
+     h.task&&"Reply yes or no by Friday so we can plan.",
+     h.who?"Thanks for serving with us at church!":"Thanks!")
+   :say(h.ph?"Dear [NAME],":"Dear Team Member,",
+     h.ctx?"this is a friendly reminder that you are rostered on the welcome team this Sunday. Please ensure you arrive by 9:15 for the 9:45 start, as we understand it can be easy to forget.":h.task?"this is a friendly reminder that you are on the upcoming roster.":"this is a friendly reminder to please check the roster for your upcoming commitments.",
+     h.task&&"Kindly reply yes or no by Friday to confirm your availability.",
+     h.who?"Thank you for faithfully serving our church family.":"Thank you for your ongoing dedication.")
+     +(h.who?"\n\nWarm regards,\nYour Volunteer Coordinator":"\n\nKind regards,\nManagement"),
+  miss:{who:()=>"It doesn't know you're a church, so nothing in it sounds like one.",ctx:()=>"No team, day or time, so it can't say when.",task:()=>"Nobody is asked to reply.",fmt:()=>"It's long and stiff for a text message.",ph:()=>"There's no spot for a name, so it feels like a mail-out."},
+  win:"The background did the heavy lifting. Day, time and deadline are what turn a nice message into a useful one."},
+ {t:"The sermon series post",weak:()=>"Write a post about our new sermon series.",
+  why:"It could be any church, any series, any year. Without details, AI fills the gap with hype.",
+  who:"I look after social media for a local church.",
+  ctx:"We're starting a four-week series on the Psalms called Honest Prayers. It's for people who find prayer hard, including people who don't come to church.",
+  task:()=>"Write a Facebook post inviting people to the first week.",
+  fmt:"Under 60 words, in plain Australian English. No hype and no church jargon. Finish with the time and place.",
+  ph:"Use [CHURCH NAME], [DATE], [TIME] and [ADDRESS]. I'll fill those in.",
+  out:h=>{const at=h.ph?"[DATE], [TIME], [CHURCH NAME], [ADDRESS].":"Sunday, 10am, Grace Church, 12 Main Street.";
+   return h.fmt
+   ?say(h.ctx?"Ever sat down to pray and had no idea what to say? The people who wrote the Psalms knew that feeling. Honest Prayers is a four-week series about talking to God when it's hard.":"We're starting a new sermon series.",
+     h.who&&"If you live nearby, we'd love to meet you.",
+     h.task?"Join us for the first week: "+at:at)
+   :say(h.ctx?"Exciting news! Our powerful new four-week series, Honest Prayers, will take you deep into the Psalms and transform your prayer life! If you have ever struggled to pray, this is for YOU!":"Exciting news! Join us for an amazing new sermon series that will transform your life!",
+     h.who?"Our local church family can't wait to do life with you!":"You won't want to miss it!",
+     h.task&&"Be there for week one!",
+     h.ph?at:!h.task&&"Bring a friend!")},
+  miss:{who:()=>"It doesn't know you're a local church talking to neighbours.",ctx:()=>"It doesn't know what the series is or who it's for.",task:()=>"There's no invitation to the first week.",fmt:()=>"Nothing told it to skip the hype.",ph:h=>h.fmt?"You asked for a time and place, so it made some up. Easy to miss, and embarrassing on Facebook.":"There's no time or place to turn up to."},
+  win:"Saying who it's for changed the opening line. Saying what to leave out (hype, jargon) mattered as much as what to put in."},
+ {t:"The volunteer thank-you",weak:h=>h.ph?"Write a thank you to [VOLUNTEER] for running kids' craft.":"Write a thank you to Margaret for running kids' craft while her husband was in hospital.",
+  why:"Remember lesson 2? A real name and a family's health news just went into an AI tool. That's red. And the note still sounds like a form letter.",
+  who:"I lead the kids' ministry at a church.",
+  ctx:"They've run the craft table every week this term. The kids run straight to it when they arrive.",
+  task:h=>h.ph?"Write a thank-you note to [VOLUNTEER] that I'll copy into a card by hand.":"Write a thank-you note to Margaret that I'll copy into a card by hand. Her husband has been in hospital.",
+  fmt:"Four sentences at most. Warm and specific, not gushy.",
+  ph:"Use [VOLUNTEER] for the name, and leave their family news out. Leave a gap marked [PERSONAL LINE] and I'll write that part myself.",
+  out:h=>(h.task?"":"Subject: Thank you!\n\n")+(h.ph?"Dear [VOLUNTEER], ":"Dear Margaret, ")+(h.fmt
+   ?say(h.ctx?"thank you for running the craft table every week this term. The kids run straight to it when they arrive, and that's because of you.":"thank you for running kids' craft.",
+     h.ph?"[PERSONAL LINE]":"Doing that while your husband was in hospital says a lot about you.",
+     h.who?"We're so glad you're on the kids' team.":"We appreciate it.")
+   :say("I wanted to take a moment to express my heartfelt gratitude for",
+     h.ctx?"your tireless commitment to the craft table every single week this term. The children run straight to it the moment they arrive!":"your incredible service in running kids' craft.",
+     h.ph?"[PERSONAL LINE]":"To do so during your husband's hospital stay is truly inspiring to us all.",
+     h.who?"You are a treasured blessing to our kids' ministry.":"Your dedication knows no bounds.")),
+  miss:{who:()=>"It doesn't know you lead the kids' team, so the ending is flat.",ctx:()=>"Nothing about what they actually did.",task:()=>"It wrote an email, not something for a card.",fmt:()=>"It's gushy. Nobody talks like this.",ph:()=>"<b class=\"red\">Still red:</b> a real name and a family's health news are in the AI tool. Fix this one first."},
+  win:"The hospital news stays out of AI. It goes in the personal line, in your own handwriting, where it means the most."},
+ {t:"The meeting agenda",weak:()=>"Make an agenda for our staff meeting.",
+  why:"It's an agenda for every meeting ever held. Nothing here helps you finish on time or decide anything.",
+  who:"I run the weekly meeting for a small church staff team.",
+  ctx:"This week we need to choose our Easter service times, look at volunteer gaps and hear a building update.",
+  task:()=>"Write an agenda that opens with prayer, then puts the big decision first.",
+  fmt:"Make it a table: item, minutes, who leads, and what we need by the end. Total 45 minutes, because we usually run over.",
+  ph:"Use [STAFF 1], [STAFF 2] and so on for names.",
+  out:h=>{
+   const a=h.who?["Sunday review","What to repeat or fix"]:["Previous minutes","Minutes approved"],b=h.who?["Coming church events","Everyone up to date"]:["General business","Items discussed"];
+   const E="Easter service times",V=["Volunteer gaps",12,"A next step for each gap"];
+   const rows=h.task
+    ?[["Prayer",5,"Hearts settled"],...(h.ctx?[[E,20,"A decision"],V,["Building update",5,"Everyone up to date"]]:[["Main decision",20,"A decision"],[a[0],10,a[1]],[b[0],7,b[1]]]),[h.who?"Plan for Sunday":"Wrap up",3,"Who does what, by when"]]
+    :[["Welcome",5,"Meeting opened"],...(h.ctx?[["Building update",10,"Everyone up to date"],V,[E,15,"Options discussed"]]:[[a[0],10,a[1]],[b[0],20,b[1]],["Any other business",7,"Items raised"]]),[h.who?"Closing prayer":"Close",3,"Meeting closed"]];
+   const lead=i=>h.ph?`[STAFF ${i===rows.length-1?1:i+1}]`:"TBC";
+   return h.fmt?`<table><thead><tr><th>Item</th><th>Min</th><th>Leads</th><th>By the end</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${lead(i)}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>`
+    :rows.map((r,i)=>`${i+1}. ${r[0]}${h.ph?" ("+lead(i)+")":""}`).join("\n")},
+  miss:{who:()=>"It doesn't know you're a church staff team, so Sunday doesn't get a mention.",ctx:()=>"It doesn't know what you need to talk about.",task:()=>"No prayer, and the big decision isn't up front.",fmt:()=>"A plain list with no minutes, so it's easy to run over.",ph:h=>h.fmt?"It doesn't know who leads, so it says TBC.":"Nobody is down to lead anything."},
+  win:"Asking for a table with minutes gave you something you can run the meeting from, not just a list of topics."}
+];
+const TEMPLATE="I am [YOUR ROLE] at a church of about [SIZE] people.\nThe background: [WHAT'S HAPPENING, WHO IT'S FOR].\nPlease write [THE JOB].\nMake it [LENGTH, TONE, LAYOUT].\nUse placeholders like [NAME] for anyone's details. I'll add them myself.";
+
+const PILE={g:["Go ahead","Green"],a:["Use placeholders","Amber"],r:["Keep it out of AI","Red"]};
+const TFL={t:"True",f:"False"};
+const GAMES={tf:TF,safe:DECK};
+
+const shuffle=n=>{const o=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o};
+const fresh=k=>({order:shuffle(GAMES[k].length),gi:0,ans:[]});
+let S={v:3,lesson:0,done:[],g:{tf:fresh("tf"),safe:fresh("safe")}};
+const ok=x=>x&&x.v===3&&x.g&&x.g.tf&&x.g.safe;
+try{const s=JSON.parse(localStorage.getItem("aiwisely")||"null");if(ok(s))S=s}catch(e){}
+const app=document.getElementById("app"),nav=document.getElementById("nav");
+const save=()=>{try{localStorage.setItem("aiwisely",JSON.stringify(S))}catch(e){}};
+const key=()=>S.lesson===0?"tf":"safe";
+const item=(k,i)=>GAMES[k][S.g[k].order[i]];
+const answerOf=(k,d)=>k==="tf"?d.a:d.p;
+const score=k=>S.g[k].ans.filter((a,i)=>a===answerOf(k,item(k,i))).length;
+
+function drawNav(){
+ nav.innerHTML=LESSONS.map((l,i)=>`<button data-l="${i}" aria-current="${S.lesson===i}" ${l.soon?"disabled":""} class="${S.done.includes(i)?"done":""}">${l.t}<small>${l.s}${l.soon?" · coming soon":""}</small></button>`).join("");
+}
+
+function drawEnd(k){
+ const total=GAMES[k].length,right=score(k);
+ if(k==="tf"){
+  app.innerHTML=`<div class="game"><div class="lesson-head"><h2>You got ${right} of ${total}</h2><p>Most fears about AI come from not knowing how it works. Here's what to carry with you.</p></div>
+   <ol class="steps3"><li>AI is a helper, not a pastor. It frees time for people; it doesn't replace them.</li><li>Check what it tells you, especially facts, names and Bible references.</li><li>Use a church account, and be open about when you've used AI.</li></ol>
+   <div class="nextrow"><button class="btn" data-l="1">Start lesson 2</button><button class="btn ghostbtn" data-reset="tf">Play again</button></div></div>`;
+  return;
+ }
+ const by=p=>DECK.filter(d=>d.p===p).length;
+ app.innerHTML=`<div class="game"><div class="lesson-head"><h2>You sorted ${right} of ${total} correctly</h2><p>Here's how the deck splits. Most of what churches do with AI is green or amber; red is a short list worth knowing by heart.</p></div>
+  <div class="tally">${["g","a","r"].map(p=>`<div class="pile ${p}"><b>${by(p)}</b>${PILE[p][0]}</div>`).join("")}</div>
+  <h3>The placeholder habit, in three steps</h3>
+  <ol class="steps3"><li>Build the draft in AI with placeholders: [CHURCH NAME], [STAFF NAME], [VOLUNTEER 1].</li><li>Copy the finished draft out of the AI.</li><li>Type the real names and details in yourself, outside the AI.</li></ol>
+  <div class="tip">Red never goes in: health, pastoral care, money tied to people, children, passwords and banking.</div>
+  <div class="nextrow"><button class="btn" data-l="2">Start lesson 3</button><button class="btn ghostbtn" data-reset="safe">Play again</button></div></div>`;
+}
+
+function drawGame(){
+ const k=key(),G=S.g[k],total=GAMES[k].length;
+ if(G.gi>=total)return drawEnd(k);
+ const d=item(k,G.gi),a=G.ans[G.gi],tf=k==="tf",right=score(k),ans=answerOf(k,d);
+ let fb="";
+ if(a){const good=a===ans;
+  const head=good?"That's right.":tf?`Not quite. It's ${TFL[ans].toLowerCase()}.`:`Not quite. This one is ${PILE[ans][1].toLowerCase()}: ${PILE[ans][0].toLowerCase()}.`;
+  fb=`<div class="fb"><h4 class="${good?"ok":"no"}">${head}</h4><p style="margin:0">${d.w}</p>${d.f?`<p style="margin:.5em 0 0"><b>The fix:</b> ${d.f}</p>`:""}${d.src?`<p class="src">Source: ${d.src}</p>`:""}</div>
+  <div class="nextrow"><button class="btn" data-next="1">${G.gi===total-1?"See results":"Next"}</button></div>`}
+ const opts=tf?["t","f"]:["g","a","r"];
+ app.innerHTML=`<div class="game"><div class="lesson-head"><h2>${tf?"True or false?":"Safe or not safe?"}</h2><p>${tf?"Things people say about AI. Which are true?":"Someone on your team wants to put this into AI. Which pile does it go in?"}</p></div>
+  <div class="score"><span>${tf?"Question":"Card"} <b>${G.gi+1}</b> of ${total}</span><span>Correct so far <b>${right}</b></span></div>
+  <div class="card">${tf?"":`<div class="n">Riverbend Community Church (made up for practice)</div>`}<p>${tf?"“"+d.c+"”":d.c}</p></div>
+  <div class="piles${tf?" two":""}">${opts.map(o=>`<button class="pile ${o}${a===o?" pick":""}" data-pick="${o}" ${a?"disabled":""}>${tf?TFL[o]:PILE[o][0]}${tf?"":`<small>${PILE[o][1]}</small>`}</button>`).join("")}</div>${fb}</div>`;
+}
+
+const mk=()=>S.mk||(S.mk={i:0,on:[]});
+const br=t=>t.replace(/\n/g,"<br>");
+function drawMake(){
+ const s=mk();
+ if(s.i>=MK.length){
+  app.innerHTML=`<div class="game"><div class="lesson-head"><h2>Five parts, one good prompt</h2><p>You don't need all five every time. When a reply comes back bland, ask which part is missing and add it.</p></div>
+   <ol class="steps3"><li><span><b>Who you are.</b> Your role, and roughly what your church is like.</span></li><li><span><b>The background.</b> What's happening and who it's for.</span></li><li><span><b>The job.</b> One clear thing to make.</span></li><li><span><b>The shape you want.</b> Length, tone and layout.</span></li><li><span><b>Placeholders.</b> [NAME] in the draft, real names added by you afterwards.</span></li></ol>
+   <h3>A starter to keep</h3><p>Copy this, then swap the brackets for your own words. Keep people's names out.</p>
+   <div class="tmpl" id="tmpl">${TEMPLATE}</div>
+   <div class="tip">The first reply is a draft. Tell the AI what to change, such as "shorter" or "less formal", then read it through yourself before anyone else sees it.</div>
+   <div class="nextrow"><button class="btn" data-copy="1">Copy the starter</button><button class="btn" data-l="3">Start lesson 4</button><button class="btn ghostbtn" data-mreset="1">Go through them again</button></div><p class="src" id="copied" role="status"></p></div>`;
+  return;
+ }
+ const m=MK[s.i],h=Object.fromEntries(PARTS.map(([k])=>[k,s.on.includes(k)])),n=s.on.length,all=n===PARTS.length;
+ const text=k=>k==="task"?(h.task?m.task(h):m.weak(h)):m[k];
+ app.innerHTML=`<div class="lesson-head"><h2>Prompt makeovers</h2><p>A prompt is what you type to an AI. Tick the parts to add them to the prompt, untick them to take them away, and watch the reply change.</p></div>
+  <div class="score"><span>Makeover <b>${s.i+1}</b> of ${MK.length}: <b>${m.t}</b></span><span>Parts ticked <b>${n}</b> of ${PARTS.length}</span></div>
+  <div class="mk"><section class="pane"><h3>Your prompt</h3>${PARTS.map(([k,l])=>`<button class="tick" role="checkbox" aria-checked="${h[k]}" data-part="${k}"><i aria-hidden="true">${h[k]?"✓":""}</i><span><b>${l}${k==="task"&&!h.task?" (vague for now)":""}</b><span class="${h[k]||k==="task"?"":"off"}">${text(k)}</span></span></button>`).join("")}
+   <div class="nextrow"><button class="btn ghostbtn" data-mall="${all?0:1}">${all?"Untick them all":"Tick them all"}</button></div></section>
+  <section class="pane"><h3>What comes back</h3><div class="reply" aria-live="polite">${br(m.out(h))}</div>
+   ${all?`<h4>What made the difference</h4><p>${m.win}</p>`:n?`<h4>What's still missing</h4><ul class="miss">${PARTS.filter(([k])=>!h[k]).map(([k,l])=>`<li><b>${l}:</b> ${m.miss[k](h)}</li>`).join("")}</ul>`:`<h4>What went wrong</h4><p>${m.why}</p>`}
+   ${n?`<details><summary>See the first reply again</summary><div class="reply">${br(m.out({}))}</div></details>`:""}</section></div>
+  <div class="nextrow"><button class="btn${all?"":" ghostbtn"}" data-mnext="1">${s.i===MK.length-1?"Finish":"Next makeover"}</button></div>
+  <p class="src">Riverbend Community Church and everyone in it are made up. The replies are examples written for this lesson, not live AI; yours will vary.</p>`;
+}
+
+function draw(){drawNav();S.lesson===4?W5.draw(app,S):S.lesson===3?W4.draw(app,S):S.lesson===2?drawMake():drawGame();save();window.claude?.hot?.snapshot(()=>S)}
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ const ds=b.dataset,k=key();let top4=false;
+ if(ds.l!=null){S.lesson=+ds.l;}
+ else if(ds.pick){S.g[k].ans[S.g[k].gi]=ds.pick;}
+ else if(ds.next){S.g[k].gi++;if(S.g[k].gi>=GAMES[k].length&&!S.done.includes(S.lesson))S.done.push(S.lesson);}
+ else if(ds.reset){S.g[ds.reset]=fresh(ds.reset);}
+ else if(ds.part){const s=mk();s.on=s.on.includes(ds.part)?s.on.filter(p=>p!==ds.part):[...s.on,ds.part];}
+ else if(ds.mall){mk().on=ds.mall==="1"?PARTS.map(p=>p[0]):[];}
+ else if(ds.mnext){const s=mk();s.i++;s.on=[];if(s.i>=MK.length&&!S.done.includes(2))S.done.push(2);}
+ else if(ds.mreset){S.mk={i:0,on:[]};}
+ else if(ds.copy){
+  const tell=t=>{document.getElementById("copied").textContent=t};
+  const manual=()=>{document.getElementById("tmpl").hidden=false;getSelection().selectAllChildren(document.getElementById("tmpl"));tell("Couldn't copy automatically. The text is selected, so copy it from there.")};
+  try{navigator.clipboard.writeText(ds.copy==="5"?W5.LINES:TEMPLATE).then(()=>tell("Copied. Paste it into your AI tool."),manual)}catch(e){manual()}
+  return;
+ }
+ else if(ds.w4){top4=W4.click(ds.w4,ds.v,S);}
+ else if(ds.w5){top4=W5.click(ds.w5,ds.v,S);}
+ else return;
+ draw();if(ds.l!=null||ds.next||ds.mnext||ds.mreset||top4)window.scrollTo({top:0});
+ if(ds.w4&&!top4)(app.querySelector(`[data-w4="${ds.w4}"][data-v="${ds.v}"]:not(:disabled)`)||app.querySelector(".nextrow .btn"))?.focus({preventScroll:true});
+ if(ds.w5&&!top4)(ds.w5==="line"?app.querySelector(`[data-w5=line][data-v="${ds.v}"]`):app.querySelector("[data-w5=next]"))?.focus({preventScroll:true});
+ if(ds.part||ds.mall)app.querySelector(ds.part?`[data-part=${ds.part}]`:"[data-mall]")?.focus({preventScroll:true});
+});
+
+const h=window.claude?.hot;
+if(h?.ready)h.ready(d=>{if(ok(d))S=d;draw()});else draw();
+}
+
+</script>
+</body>
+</html>
