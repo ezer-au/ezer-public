@@ -106,6 +106,33 @@ async function saveLead(row) {
   try { pending = JSON.parse(localStorage.getItem(PENDING_KEY) || "null"); } catch (_) {}
   if (pending) await saveLead(pending);
 })();
+/* ─── ANONYMOUS RESEARCH SAVE ───
+   When someone reaches their results and has left the research tick on, their
+   multiple-choice answers are saved to research_responses with no email, name or
+   church. Anything typed in their own words is left out. If they later ask for
+   their results by email, the leads row carries the same research_id so the two
+   are never counted twice (and a lead with research_consent false rules both out). */
+function newResearchId() {
+  try { return crypto.randomUUID(); } catch (_) {}
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+    const r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 0x3 | 0x8)).toString(16);
+  });
+}
+function choiceAnswersOnly(answers, sequence) {
+  const out = {};
+  sequence.forEach((q) => { if (q.type !== "text" && answers[q.id] !== undefined) out[q.id] = answers[q.id]; });
+  return out;
+}
+async function saveResearch(row) {
+  try {
+    const { error } = await sb.from("research_responses").insert(row);
+    if (error) console.error("EZER research save failed:", error);
+    return !error;
+  } catch (e) { console.error("EZER research save failed:", e); return false; }
+}
+const SIZE_OPTIONS = [["under_50","Under 50"],["50_100","50–100"],["100_150","100–150"],["150_200","150–200"],["200_300","200–300"],["300_500","300–500"],["500_1000","500–1000"],["1000_plus","1000+"]];
+const STATE_OPTIONS = ["NSW","VIC","QLD","WA","SA","TAS","ACT","NT"];
+
 const SAVE_FAILED_MSG = "Sorry — we couldn't save your answers just now. They're kept on this device, so please try again in a minute, or email hello@ezerco.au.";
 
 /* ─── ACCENT CONTEXT ─── */
@@ -639,6 +666,51 @@ function Intro({ onStart }) {
         </p>
         <button onClick={onStart} style={btnPrimary(accent)}>Begin</button>
       </div>
+    </div>
+  );
+}
+
+/* ─── ABOUT YOUR CHURCH + RESEARCH NOTE ─── */
+function About({ initial, onNext }) {
+  const accent = useAccent();
+  const [churchSize, setChurchSize] = useState(initial.churchSize);
+  const [churchState, setChurchState] = useState(initial.churchState);
+  const [researchOk, setResearchOk] = useState(initial.researchOk);
+  return (
+    <div className="fade" style={{ maxWidth: 640, margin: "0 auto", padding: "clamp(1.5rem, 5vh, 3.5rem) 1.5rem", width: "100%" }}>
+      <p className="serif" style={{ fontSize: "clamp(1.3rem, 3.5vw, 1.75rem)", fontWeight: 500, lineHeight: 1.4, marginBottom: "0.5rem" }}>
+        First, a little about your church.
+      </p>
+      <p style={{ fontSize: "0.95rem", color: "var(--ink-soft)", marginBottom: "1.4rem" }}>Both are optional.</p>
+      <div style={{ display: "flex", gap: "0.7rem", flexWrap: "wrap" }}>
+        <select aria-label="Church size" value={churchSize} onChange={(e) => setChurchSize(e.target.value)}
+          style={{ ...inputStyle, flex: "1 1 180px", color: churchSize ? "var(--ink)" : "var(--ink-soft)" }}>
+          <option value="">Church size (optional)</option>
+          {SIZE_OPTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+        </select>
+        <select aria-label="State" value={churchState} onChange={(e) => setChurchState(e.target.value)}
+          style={{ ...inputStyle, flex: "1 1 180px", color: churchState ? "var(--ink)" : "var(--ink-soft)" }}>
+          <option value="">State (optional)</option>
+          {STATE_OPTIONS.map((v) => <option key={v} value={v}>{v}</option>)}
+        </select>
+      </div>
+      <div style={{ background: "var(--white-warm)", border: "1px solid var(--line)", borderRadius: 10, padding: "1.3rem 1.3rem 1.1rem", margin: "1rem 0 1.8rem" }}>
+        <p style={{ fontSize: "0.78rem", letterSpacing: "0.12em", textTransform: "uppercase", color: accent, fontWeight: 600, marginBottom: "0.7rem" }}>Why we ask</p>
+        <p style={{ fontSize: "0.95rem", color: "var(--ink-soft)", lineHeight: 1.6, marginBottom: "0.8rem" }}>
+          Most research on how churches handle admin, technology and AI comes from the United States. Australia's National Church Life Survey looks mainly at church life, so there is very little current local data on how our churches actually run.
+        </p>
+        <p style={{ fontSize: "0.95rem", color: "var(--ink-soft)", lineHeight: 1.6, marginBottom: "1rem" }}>
+          We'd like to help fill that gap, and share what we learn back with churches.
+        </p>
+        <label style={{ display: "flex", alignItems: "flex-start", gap: "0.6rem", cursor: "pointer" }}>
+          <input type="checkbox" checked={researchOk} onChange={(e) => setResearchOk(e.target.checked)}
+            style={{ marginTop: "0.2rem", width: 16, height: 16, flexShrink: 0, accentColor: accent }} />
+          <span style={{ fontSize: "0.88rem", color: "var(--ink-soft)", lineHeight: 1.5 }}>
+            Add my answers to EZER's research on Australian churches. We keep only the answers you tick, with no name, church or email attached. Anything you type in your own words is left out. Untick to opt out.
+          </span>
+        </label>
+      </div>
+      <button onClick={() => onNext({ churchSize, churchState, researchOk })} style={btnPrimary(accent)}>Continue</button>
     </div>
   );
 }
@@ -1279,7 +1351,7 @@ function moduleNextStep(moduleId, answers, isDeep) {
 }
 
 /* ─── RESULTS ─── */
-function Results({ answers, selectedModules, onEmailSubmit, submitted }) {
+function Results({ answers, selectedModules, onEmailSubmit, submitted, about }) {
   const accent = useAccent();
 
   const sortedModules = useMemo(() => scoreModules(answers, selectedModules), [answers, selectedModules]);
@@ -1306,8 +1378,8 @@ function Results({ answers, selectedModules, onEmailSubmit, submitted }) {
 
   const [email, setEmail] = useState("");
   const [church, setChurch] = useState("");
-  const [churchSize, setChurchSize] = useState("");
-  const [churchState, setChurchState] = useState("");
+  const [churchSize, setChurchSize] = useState(about?.churchSize ?? "");
+  const [churchState, setChurchState] = useState(about?.churchState ?? "");
   const [err, setErr] = useState("");
   const [consent, setConsent] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -1462,6 +1534,8 @@ function App() {
   const [answers, setAnswers] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [qIdx, setQIdx] = useState(0);
+  const [about, setAbout] = useState({ churchSize: "", churchState: "", researchOk: true });
+  const researchId = useRef(null);
   const [showSelah, setShowSelah] = useState(false);
 
   const questionSequence = useMemo(() => {
@@ -1521,12 +1595,28 @@ function App() {
     setQIdx(qIdx + 1);
   };
 
+  // Anonymous research save: once, on reaching the results, only if the tick was left on.
+  useEffect(() => {
+    if (stage !== "results" || !about.researchOk || researchId.current) return;
+    researchId.current = newResearchId();
+    let ranking = null;
+    try { ranking = scoreModules(answers, selectedModules).map((m) => ({ id: m.id, score: Math.round(m.avg * 10) / 10 })); } catch (_) {}
+    saveResearch({
+      id: researchId.current,
+      source: "diagnosis-free",
+      church_size: about.churchSize || null,
+      state: about.churchState || null,
+      triage: selectedModules,
+      answers: { responses: choiceAnswersOnly(answers, questionSequence), ranking },
+    });
+  }, [stage]);
+
   const emailSubmit = async (p) => {
     const ok = await saveLead({
         email:   p.email,
         source:  "diagnosis-free",
         triage:  p.selectedModules ?? null,
-        answers: { church: p.church ?? null, church_size: p.churchSize || null, state: p.churchState || null, responses: p.answers ?? null, research_consent: p.consent ?? true, ranking: (() => { try { return scoreModules(p.answers ?? {}, p.selectedModules ?? []).map((m) => ({ id: m.id, name: m.name, score: Math.round(m.avg * 10) / 10 })); } catch (_) { return null; } })() }
+        answers: { church: p.church ?? null, church_size: p.churchSize || null, state: p.churchState || null, responses: p.answers ?? null, research_consent: p.consent ?? true, research_id: researchId.current, ranking: (() => { try { return scoreModules(p.answers ?? {}, p.selectedModules ?? []).map((m) => ({ id: m.id, name: m.name, score: Math.round(m.avg * 10) / 10 })); } catch (_) { return null; } })() }
     });
     if (ok) setSubmitted(true);
     return ok;
@@ -1553,7 +1643,8 @@ function App() {
         </div>
       )}
       <main style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", paddingBottom: "2rem" }}>
-        {stage === "intro" && <Intro onStart={() => setStage("triage")} />}
+        {stage === "intro" && <Intro onStart={() => setStage("about")} />}
+        {stage === "about" && <About initial={about} onNext={(a) => { setAbout(a); setStage("triage"); }} />}
         {stage === "triage" && <Triage onNext={handleTriageNext} />}
         {stage === "question" && !showSelah && currentQ && (
           <React.Fragment>
@@ -1567,7 +1658,7 @@ function App() {
           <ModuleInsight insight={insightModule.insight} onContinue={handleSelahContinue} />
         )}
         {stage === "results" && (
-          <Results answers={answers} selectedModules={selectedModules} onEmailSubmit={emailSubmit} submitted={submitted} />
+          <Results answers={answers} selectedModules={selectedModules} onEmailSubmit={emailSubmit} submitted={submitted} about={about} />
         )}
       </main>
       <footer style={{ textAlign: "center", padding: "1.5rem", fontSize: "0.8rem", color: "var(--ink-soft)", borderTop: "1px solid var(--line)" }}>
