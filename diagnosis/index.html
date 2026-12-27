@@ -534,8 +534,7 @@ const CLOSING_QS = [
    These facts are the same ones as AI, Wisely lesson 4 (ai-wisely-trial/lesson4.js).
    When a fact changes there, change it here and update AI_TIPS_CHECKED. Review monthly. */
 const AI_TIPS_CHECKED = "23 December 2026";
-// Points to the free AI guide for now. Swap to the AI, Wisely course address when it launches.
-const AI_TIPS_LINK = { href: "../ezer-ai-guide.html", label: "Using AI Well in Your Church, our free guide" };
+// The free AI guide is not linked from here: it goes out with the emailed results (see on-new-lead/emails.ts).
 const AI_TIPS = {
   "Copilot, inside Word, Outlook or Teams": "Check you're signed in with the church's Microsoft 365 account, not a personal one. Work accounts aren't used for training by default, and the church stays in charge of the account.",
   "Copilot, as its own app or website": "Update to the new Copilot app (August 2026 or later). Microsoft says the new app doesn't train on your chats. The older one did unless you switched it off.",
@@ -567,12 +566,12 @@ function AiTips({ tools }) {
             ))}
           </div>
           <p style={{ fontSize: "0.88rem", color: "var(--ink-soft)", lineHeight: 1.55 }}>
-            The account matters more than the brand: one set up and paid for by the church isn't used for training by default. Settings checked {AI_TIPS_CHECKED}, and they do change. More in <a href={AI_TIPS_LINK.href} target="_blank" rel="noopener" style={{ color: accent }}>{AI_TIPS_LINK.label}</a>.
+            The account matters more than the brand: one set up and paid for by the church isn't used for training by default. Settings checked {AI_TIPS_CHECKED}, and they do change. Our free AI guide comes with your results if you ask for them by email below.
           </p>
         </React.Fragment>
       ) : (
         <p style={{ fontSize: "0.98rem", color: "var(--ink-soft)", lineHeight: 1.55 }}>
-          If your team starts using AI, a few ground rules first will save trouble later. There's a one-page template in <a href={AI_TIPS_LINK.href} target="_blank" rel="noopener" style={{ color: accent }}>{AI_TIPS_LINK.label}</a>.
+          If your team starts using AI, a few ground rules first will save trouble later. There's a one-page template in our free AI guide, which comes with your results if you ask for them by email below.
         </p>
       )}
     </div>
