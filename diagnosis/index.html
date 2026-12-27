@@ -494,6 +494,90 @@ const btnGhost = {
 };
 
 /* ─── WORDMARK ─── */
+/* ─── CLOSING QUESTIONS: AI USE ───
+   Asked of every respondent after the last module, before the results page.
+   Multiple choice only. Stored in answers.responses; not part of scoring. */
+const CLOSING_MODULE_NAME = "AI in your church";
+const CLOSING_QS = [
+  {
+    id: "ai_tools_team",
+    text: "Which AI tools does your church team use?",
+    hint: "Two last questions before your results. We're building a clearer picture of how churches use AI. Tick all that apply.",
+    type: "multi",
+    options: [
+      "Copilot, inside Word, Outlook or Teams",
+      "Copilot, as its own app or website",
+      "ChatGPT",
+      "Gemini",
+      "Claude",
+      "Grok",
+      "Something else",
+      "None that I know of",
+      "Not sure",
+    ],
+    exclusive: ["None that I know of", "Not sure"],
+  },
+  {
+    id: "ai_congregation_talk",
+    text: "Have people in your congregation talked to you about using AI?",
+    type: "single",
+    options: [
+      { label: "Often", value: "often" },
+      { label: "Sometimes", value: "sometimes" },
+      { label: "Never", value: "never" },
+      { label: "Not sure", value: "not_sure" },
+    ],
+  },
+];
+
+/* One tip per AI tool ticked, shown on the results page.
+   These facts are the same ones as AI, Wisely lesson 4 (ai-wisely-trial/lesson4.js).
+   When a fact changes there, change it here and update AI_TIPS_CHECKED. Review monthly. */
+const AI_TIPS_CHECKED = "23 December 2026";
+// The free AI guide is not linked from here: it goes out with the emailed results (see on-new-lead/emails.ts).
+const AI_TIPS = {
+  "Copilot, inside Word, Outlook or Teams": "Check you're signed in with the church's Microsoft 365 account, not a personal one. Work accounts aren't used for training by default, and the church stays in charge of the account.",
+  "Copilot, as its own app or website": "Update to the new Copilot app (August 2026 or later). Microsoft says the new app doesn't train on your chats. The older one did unless you switched it off.",
+  "ChatGPT": "On a personal account, turn off \"Improve the model for everyone\" in Settings > Data controls. New chats then stay out of training.",
+  "Gemini": "On a personal account, untick \"Chat content\" in Settings > History. You keep your chat history and still say no to training.",
+  "Claude": "On a personal account, check \"Help improve Claude\" in Settings > Privacy. You chose this at sign-up, so it's worth seeing what you picked.",
+  "Grok": "Turn off \"Improve the model\" in Settings > Data Controls. If you use Grok inside X, there's a separate switch in X's privacy settings.",
+  "Something else": "Before any church information goes in, find the tool's training setting, and check whether the account belongs to the church or to one person.",
+};
+
+function AiTips({ tools }) {
+  const accent = useAccent();
+  if (!Array.isArray(tools) || tools.length === 0) return null;
+  const tips = tools.filter((t) => AI_TIPS[t]).map((t) => ({ tool: t, tip: AI_TIPS[t] }));
+  return (
+    <div style={{ marginBottom: "2.5rem" }}>
+      <p style={{ fontSize: "0.78rem", letterSpacing: "0.12em", textTransform: "uppercase", color: accent, fontWeight: 600, marginBottom: "0.9rem" }}>AI in your church</p>
+      {tips.length > 0 ? (
+        <React.Fragment>
+          <p style={{ fontSize: "0.98rem", color: "var(--ink-soft)", marginBottom: "1rem" }}>
+            One thing to check for each AI tool you ticked.
+          </p>
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.7rem", marginBottom: "1rem" }}>
+            {tips.map(({ tool, tip }) => (
+              <div key={tool} style={{ background: "var(--white-warm)", border: "1px solid var(--line)", borderRadius: 10, padding: "1rem 1.2rem" }}>
+                <div style={{ fontWeight: 600, marginBottom: "0.25rem" }}>{tool}</div>
+                <p style={{ fontSize: "0.92rem", color: "var(--ink-soft)", lineHeight: 1.55 }}>{tip}</p>
+              </div>
+            ))}
+          </div>
+          <p style={{ fontSize: "0.88rem", color: "var(--ink-soft)", lineHeight: 1.55 }}>
+            The account matters more than the brand: one set up and paid for by the church isn't used for training by default. Settings checked {AI_TIPS_CHECKED}, and they do change. Our free AI guide comes with your results if you ask for them by email below.
+          </p>
+        </React.Fragment>
+      ) : (
+        <p style={{ fontSize: "0.98rem", color: "var(--ink-soft)", lineHeight: 1.55 }}>
+          If your team starts using AI, a few ground rules first will save trouble later. There's a one-page template in our free AI guide, which comes with your results if you ask for them by email below.
+        </p>
+      )}
+    </div>
+  );
+}
+
 function Wordmark({ size = "large" }) {
   const accent = useAccent();
   const dims = size === "large"
@@ -644,9 +728,13 @@ function Triage({ onNext }) {
 function MultiSelect({ q, initial, onNext }) {
   const accent = useAccent();
   const [chosen, setChosen] = useState(initial ?? []);
-  const toggle = (opt) => setChosen((prev) =>
-    prev.includes(opt) ? prev.filter((x) => x !== opt) : [...prev, opt]
-  );
+  const exclusive = q.exclusive ?? [];
+  const toggle = (opt) => setChosen((prev) => {
+    if (prev.includes(opt)) return prev.filter((x) => x !== opt);
+    // "None" and "Not sure" stand alone: picking one clears the rest, and picking a tool clears them
+    if (exclusive.includes(opt)) return [opt];
+    return [...prev.filter((x) => !exclusive.includes(x)), opt];
+  });
   return (
     <div className="fade" style={{ maxWidth: 640, margin: "0 auto", padding: "clamp(1.5rem, 5vh, 3.5rem) 1.5rem", width: "100%" }}>
       <p className="serif" style={{ fontSize: "clamp(1.3rem, 3.5vw, 1.75rem)", fontWeight: 500, lineHeight: 1.4, marginBottom: q.hint ? "0.5rem" : "1.8rem" }}>
@@ -1290,6 +1378,8 @@ function Results({ answers, selectedModules, onEmailSubmit, submitted }) {
         </div>
       )}
 
+      <AiTips tools={answers["ai_tools_team"]} />
+
       {/* Email capture */}
       {!submitted ? (
         <div style={{ background: "var(--white-warm)", border: "1px solid var(--line)", borderRadius: 10, padding: "1.8rem 1.6rem" }}>
@@ -1376,7 +1466,7 @@ function App() {
 
   const questionSequence = useMemo(() => {
     if (selectedModules.length === 0) return [];
-    return MODULES.flatMap((m) => {
+    const moduleQs = MODULES.flatMap((m) => {
       const qs = selectedModules.includes(m.id) ? m.deepQs : [m.diagnosticQ];
       return qs.map((q, qi) => ({
         ...q,
@@ -1386,6 +1476,14 @@ function App() {
         insight: m.insight,
       }));
     });
+    const closingQs = CLOSING_QS.map((q, qi) => ({
+      ...q,
+      moduleId: "ai",
+      moduleName: CLOSING_MODULE_NAME,
+      isClosing: true,
+      isLastInModule: qi === CLOSING_QS.length - 1,
+    }));
+    return [...moduleQs, ...closingQs];
   }, [selectedModules]);
 
   const totalQ = questionSequence.length;
@@ -1409,8 +1507,10 @@ function App() {
   const handleAnswer = (val) => {
     setAnswers((prev) => ({ ...prev, [currentQ.id]: val }));
     if (currentQ.isLastInModule) {
-      if (qIdx + 1 < totalQ) setShowSelah(true);
-      else setStage("results");
+      const nextQ = questionSequence[qIdx + 1];
+      if (!nextQ) setStage("results");
+      else if (nextQ.isClosing) setQIdx(qIdx + 1);
+      else setShowSelah(true);
     } else {
       setQIdx(qIdx + 1);
     }
