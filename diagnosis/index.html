@@ -494,6 +494,42 @@ const btnGhost = {
 };
 
 /* ─── WORDMARK ─── */
+/* ─── CLOSING QUESTIONS: AI USE ───
+   Asked of every respondent after the last module, before the results page.
+   Multiple choice only. Stored in answers.responses; not part of scoring. */
+const CLOSING_MODULE_NAME = "AI in your church";
+const CLOSING_QS = [
+  {
+    id: "ai_tools_team",
+    text: "Which AI tools does your church team use?",
+    hint: "Two last questions before your results. We're building a clearer picture of how churches use AI. Tick all that apply.",
+    type: "multi",
+    options: [
+      "Copilot, inside Word, Outlook or Teams",
+      "Copilot, as its own app or website",
+      "ChatGPT",
+      "Gemini",
+      "Claude",
+      "Grok",
+      "Something else",
+      "None that I know of",
+      "Not sure",
+    ],
+    exclusive: ["None that I know of", "Not sure"],
+  },
+  {
+    id: "ai_congregation_talk",
+    text: "Have people in your congregation talked to you about using AI?",
+    type: "single",
+    options: [
+      { label: "Often", value: "often" },
+      { label: "Sometimes", value: "sometimes" },
+      { label: "Never", value: "never" },
+      { label: "Not sure", value: "not_sure" },
+    ],
+  },
+];
+
 function Wordmark({ size = "large" }) {
   const accent = useAccent();
   const dims = size === "large"
@@ -644,9 +680,13 @@ function Triage({ onNext }) {
 function MultiSelect({ q, initial, onNext }) {
   const accent = useAccent();
   const [chosen, setChosen] = useState(initial ?? []);
-  const toggle = (opt) => setChosen((prev) =>
-    prev.includes(opt) ? prev.filter((x) => x !== opt) : [...prev, opt]
-  );
+  const exclusive = q.exclusive ?? [];
+  const toggle = (opt) => setChosen((prev) => {
+    if (prev.includes(opt)) return prev.filter((x) => x !== opt);
+    // "None" and "Not sure" stand alone: picking one clears the rest, and picking a tool clears them
+    if (exclusive.includes(opt)) return [opt];
+    return [...prev.filter((x) => !exclusive.includes(x)), opt];
+  });
   return (
     <div className="fade" style={{ maxWidth: 640, margin: "0 auto", padding: "clamp(1.5rem, 5vh, 3.5rem) 1.5rem", width: "100%" }}>
       <p className="serif" style={{ fontSize: "clamp(1.3rem, 3.5vw, 1.75rem)", fontWeight: 500, lineHeight: 1.4, marginBottom: q.hint ? "0.5rem" : "1.8rem" }}>
@@ -1376,7 +1416,7 @@ function App() {
 
   const questionSequence = useMemo(() => {
     if (selectedModules.length === 0) return [];
-    return MODULES.flatMap((m) => {
+    const moduleQs = MODULES.flatMap((m) => {
       const qs = selectedModules.includes(m.id) ? m.deepQs : [m.diagnosticQ];
       return qs.map((q, qi) => ({
         ...q,
@@ -1386,6 +1426,14 @@ function App() {
         insight: m.insight,
       }));
     });
+    const closingQs = CLOSING_QS.map((q, qi) => ({
+      ...q,
+      moduleId: "ai",
+      moduleName: CLOSING_MODULE_NAME,
+      isClosing: true,
+      isLastInModule: qi === CLOSING_QS.length - 1,
+    }));
+    return [...moduleQs, ...closingQs];
   }, [selectedModules]);
 
   const totalQ = questionSequence.length;
@@ -1409,8 +1457,10 @@ function App() {
   const handleAnswer = (val) => {
     setAnswers((prev) => ({ ...prev, [currentQ.id]: val }));
     if (currentQ.isLastInModule) {
-      if (qIdx + 1 < totalQ) setShowSelah(true);
-      else setStage("results");
+      const nextQ = questionSequence[qIdx + 1];
+      if (!nextQ) setStage("results");
+      else if (nextQ.isClosing) setQIdx(qIdx + 1);
+      else setShowSelah(true);
     } else {
       setQIdx(qIdx + 1);
     }
